@@ -8,46 +8,20 @@ tags:
 weight: 10
 ---
 
-`zldsp::fft` is a header-only C++ Fast Fourier Transform (FFT) library built with [Google Highway](https://github.com/google/highway). `zldsp::fft` is licensed under Apache-2.0 license. You can obtain the source code at [GitHub](https://github.com/ZL-Audio/zldsp_fft). `zldsp::fft` supports SSE2/SSE4/AVX2/NEON SIMD targets and both AoS/SoA layouts for complex numbers.
+`zldsp::fft` is a C++20 header-only library built on Google Highway (`hwy`), supporting fixed-width 128-bit and 256-bit SIMD targets on **Clang** (`clang++`, `AppleClang`, `clang-cl`), **GCC**, and **MSVC**. `zldsp::fft` is licensed under Apache-2.0 license. You can obtain the source code at [GitHub](https://github.com/ZL-Audio/zldsp_fft).
 
 ## Usage
 
-1. C++ Standard: C++20 or higher
-2. Google Highway: You must include and link Google Highway in your project. The headers in this library expect the following includes to be resolvable:
-```cpp
-#include <hwy/aligned_allocator.h>
-#include <hwy/highway.h>
-```
+ `zldsp::fft` offers two orthogonal choices:
 
-#### Static Dispatch
+- **Scratch ownership**:
+  - `CFFT<F>` / `RFFT<F>`: Own their scratch buffer; one instance transforms on one thread at a time.
+  - `CFFTPlan<F>` / `RFFTPlan<F>`: Read-only plans with `const` transform methods and caller-provided scratch; shareable across threads with the same layouts and bit-identical results.
+- **SIMD dispatch**:
+  - **Static dispatch**: Compile for a single fixed SIMD target with direct calls.
+  - **Dynamic dispatch**: Compile multiple SIMD targets in one wrapper translation unit via `<hwy/foreach_target.h>` and select the backend at plan creation (recommended for **GCC** and **Clang**).
 
-```cmake
-target_compile_definitions(my_static_target PRIVATE HWY_COMPILE_ONLY_STATIC)
-```
-
-Use the compiler's architecture option to select an SSE, AVX2, or NEON static
-target.
-
-| SIMD Target | GCC/Clang                         | MSVC             |
-| ----------- | --------------------------------- | ---------------- |
-| SSE2        | `-march=x86-64`                   | no flag required |
-| SSE4        | `-march=x86-64-v2 -maes -mpclmul` | not supported    |
-| AVX2        | `-march=x86-64-v3 -maes -mpclmul` | `/arch:AVX2`     |
-| NEON        | `-march=armv8-a+simd`             | `/arch:armv8.0`  |
-
-See [`static_dispatch_caller`](https://github.com/ZL-Audio/zldsp_fft_develop/tree/main/examples/static_dispatch_caller.cpp) for CFFT and RFFT static dispatch examples with AoS and SoA layouts.
-
-#### Caller-owned Dynamic Dispatch
-
-For example, an x86 application can enable only SSE2 and AVX2:
-
-```cmake
-target_compile_definitions(my_dynamic_target PRIVATE "HWY_DISABLED_TARGETS=~(HWY_SSE2|HWY_AVX2)")
-```
-
-Compile this target for the oldest supported baseline (for example, `-march=x86-64` for SSE2).
-
-See [`wrapper`](https://github.com/ZL-Audio/zldsp_fft_develop/tree/main/examples/dynamic_dispatch_wrapper.cpp), its [`interface`](https://github.com/ZL-Audio/zldsp_fft_develop/tree/main/examples/dynamic_dispatch_wrapper.hpp), and [`dynamic_dispatch_caller`](https://github.com/ZL-Audio/zldsp_fft_develop/tree/main/examples/dynamic_dispatch_caller.cpp) for CFFT and RFFT dynamic dispatch examples with AoS and SoA layouts.
+See [README](https://github.com/ZL-Audio/zldsp_fft_develop#using-zldspfft-in-another-project) for details.
 
 ## Benchmark
 
@@ -115,3 +89,4 @@ The boundary between medium and high orders is derived from the detected L1 cach
 - Van Loan, Charles. Computational frameworks for the fast Fourier transform. Society for Industrial and Applied Mathematics, 1992.
 - [Notes on FFTs: for implementers](https://fgiesen.wordpress.com/2023/03/19/notes-on-ffts-for-implementers/)
 - [OTFFT documentation](http://wwwa.pikara.ne.jp/okojisan/otfft-en/stockham1.html)
+- [FFTL](https://github.com/JuliaMath/FFTL.jl)
