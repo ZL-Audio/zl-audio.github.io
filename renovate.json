@@ -8,6 +8,10 @@
     {
       "matchPackageNames": ["@fortawesome/fontawesome-free"],
       "allowedVersions": "<8.0.0"
+    },
+    {
+      "matchPackageNames": ["sass-embedded"],
+      "allowedVersions": "<2.0.0"
     }
   ]
 }
