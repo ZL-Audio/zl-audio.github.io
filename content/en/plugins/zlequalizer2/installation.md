@@ -30,6 +30,85 @@ AGPLv3 Section 9 *Acceptance Not Required for Having Copies*:
 
 ## Changelog
 
+### 1.5.0
+
+BREAKING CHANGES
+
+- split dynamic threshold controls into `Abs`/`Rel` and `Manual`/`Auto`
+  - new bands default to `Abs` and `Auto`
+  - `Manual` recalls separate `Abs` and `Rel` thresholds and the saved knee width
+  - `Auto` adjusts the threshold and knee width from the side-chain signal, with a shared ±12 dB `Offset` and `Knee %` scaling (0% to 200%, default 100%)
+  - older presets and automation for the previous threshold controls need to be reconfigured
+- replace `Side Swap` with an independent per-band `Side Stereo Mode`
+  - enabling dynamics in the editor copies the band's current stereo mode to the side-chain
+  - older sessions, presets, and copied bands default to `Stereo` for the side-chain
+  - automation targeting `Side Swap` needs to be remapped to `Side Stereo Mode`
+- disable stereo channel selection on mono inputs
+  - show a mono icon instead of channel selectors for mono inputs; saved settings and automation resume in stereo
+  - on mono tracks, both bands of a saved L/R or M/S split now process the full signal
+- adjust the de-cramping algorithm to match analog prototypes more closely
+  - most filter structures change slightly; `Parallel` changes significantly
+- improve `Flat Tilt` accuracy to match a straight line more closely
+  - its response changes slightly at low and high frequencies
+- improve `EQ Match` process
+  - `EQ Match` becomes much faster; changing the band count now introduces more changes
+  - `EQ Match` now remembers settings while the editor stays open
+  - `EQ Match` now provides a reset button
+- add a new slider style and a new value display style
+  - the new styles become default; you can still switch to the old styles via UI Settings - `Other`
+- limit the maximum UI font scale to 0.9 to fit the wider dynamic panel
+
+#### Bug Fixes
+
+- fix stereo side-chain solo on mono tracks
+- fix silence affecting automatic dynamic thresholds
+- fix adjusting `Q` and `Slope` with the mouse wheel while dragging on the response curve
+- fix `Parallel` filter structure processing inactive channels
+
+#### New Features
+
+- add pass scale (`SCALE`) control for `Low Pass` and `High Pass` filters
+
+#### Improvements
+
+- improve DSP performance
+- improve GUI performance
+- reduce memory usage significantly
+- update and expand multilingual tooltips
+
+#### Others
+
+- adjust filter type popup icon alignment in the floating band panel
+- adjust default dynamic target gain direction for near-zero gain bands
+
+### 1.4.2
+
+#### Bug Fixes
+
+- fix resetting `Control` and `Other` UI settings
+- fix potential crashes when closing the plugin window with the color picker open
+- fix automatically keyboard focus grabbing
+- fix incorrect display of slider values near zero
+- fix incorrect dynamic filter behavior after sample-rate changes
+
+#### New Features
+
+- add a piano roll with note snapping and double-click band creation
+- add optional frequency, gain, and note readouts
+- add input/output peak meters
+- add output channel selection: `Stereo`, `Left`, `Right`, `Mid`, and `Side`
+- add a `Shift` shortcut to lock/unlock FFT freeze when freeze mode is enabled
+
+#### Improvements
+
+- improve dynamic filter and automated filter performance
+- improve FFT performance and display stability
+- improve automatic FFT freeze behavior
+
+#### Others
+
+- raise the minimum supported macOS version to macOS 12
+
 ### 1.4.1
 
 Bug fixes
