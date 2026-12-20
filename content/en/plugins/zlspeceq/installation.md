@@ -29,48 +29,48 @@ AGPLv3 Section 9 *Acceptance Not Required for Having Copies*:
 
 ### 0.1.1
 
-Bug fixes
+#### Bug Fixes
 
 - fix Linux combobox & text editor interaction issue
 
-New Features
+#### New Features
 
 - add customized combobox alignment
 - add customized FFT quality
 
-Other Changes
+#### Others
 
 - change the default FFT quality to `Normal` to prevent lags
 
 ### 0.1.0
 
-BREAKING CHANGES
+#### BREAKING CHANGES
 
 - fix incorrect fresh rate reported by internal refresh handler
     - you may notice the FFT analyzer decays in a different speed after the fix
     - you may need to re-adjust FFT `Speed` in UI settings
 
-Bug fixes
+#### Bug Fixes
 
 - fix preset folder permission issue on macOS
 - fix floating window position when dynamic is ON
 - fix solo shortcuts regarding right-click
 
-New Features
+#### New Features
 
 - add `Flat Gain` filter type
 - add gain adjustment during solo
     - to fix the gain as zero, press `Ctrl/Command` during right-click dragging
 - add FFT decibel scale maximum selection
 
-Other Changes
+#### Others
 
 - change filter close button to trash icon
 - improve FFT analyzer precision
 
 ### 0.0.3
 
-Bug fixes
+#### Bug Fixes
 
 - fix unresponsive Linux UI
 - fix incorrect static gain compensation when stereo mode changes
@@ -80,11 +80,11 @@ Bug fixes
 - fix potential redundant value notification of sliders/buttons/comboboxes
 - fix potential lagging caused by UI resizing
 
-New Features
+#### New Features
 
 - add built-in preset manager (very early stage)
 
-Other Changes
+#### Others
 
 - adjust UI setting panel
   - remove import/export functions
@@ -93,20 +93,20 @@ Other Changes
 
 ### 0.0.2
 
-BREAKING CHANGES
+#### BREAKING CHANGES
 
 - fix the `Relative` dynamic mode
 - use separate sensitivity controls for sliders/draggers
 
-New Features
+#### New Features
 
 - add dynamic delta (per band)
 
-Bug fixes
+#### Bug Fixes
 
 - fix slider value editor display
 
-Improvements
+#### Improvements
 
 - improve DSP performance (slightly)
 

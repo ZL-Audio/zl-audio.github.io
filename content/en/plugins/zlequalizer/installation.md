@@ -34,21 +34,21 @@ AGPLv3 Section 9 *Acceptance Not Required for Having Copies*:
 
 ### 0.6.2
 
-DSP
+#### DSP
 
 - improve `Matched Phase`, `Mixed Phase`, `Linear Phase` performance
 
-GUI
+#### GUI
 
 - fix hang-up when re-opening GUI window in some hosts (see #194)
 
 ### 0.6.1
 
-DSP
+#### DSP
 
 - improve LR/MS mode performance
 
-GUI
+#### GUI
 
 - change top panels look and feel (now the panels are become half transparent when they are not open)
 - add multi-band target gain/Q changes (see #187)
@@ -57,7 +57,7 @@ GUI
 - fix pop-up floating window visibility issues (see #187)
 - improve pop-up floating window performance
 
-Multilingual
+#### Multilingual
 
 - fix Italiano translations by [pms967](https://github.com/pms967) (already in 0.6.0, I forgot to mention it)
 - fix 日本語 translations by [ikumi90s](https://github.com/ikumi90s)

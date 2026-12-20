@@ -34,21 +34,21 @@ weight: 1
 
 ### 0.6.2
 
-DSP
+#### DSP
 
 - 提高 匹配相位、混合相位、线性相位 性能
 
-GUI
+#### GUI
 
 - 更正 在部分宿主中重新打开窗口导致界面冻结（见#194）
 
 ### 0.6.1
 
-DSP
+#### DSP
 
 - 提高 左右/中侧 处理的性能
 
-GUI
+#### GUI
 
 - 更改 顶部面板的样式（顶部面板在未打开时会变为半透明）
 - 增加 多频段 目标 增益/Q值 改变（见#187）
@@ -57,7 +57,7 @@ GUI
 - 更正 浮动窗口 显示问题（见#187）
 - 提高 浮动窗口 性能
 
-Multilingual
+#### 多语言
 
 - 更正 Italiano 翻译 由 [pms967](https://github.com/pms967) (already in 0.6.0, I forgot to mention it)
 - 更正 日本語 翻译 由 [ikumi90s](https://github.com/ikumi90s)

@@ -32,7 +32,7 @@ AGPLv3 Section 9 *Acceptance Not Required for Having Copies*:
 
 ### 1.5.0
 
-BREAKING CHANGES
+#### BREAKING CHANGES
 
 - split dynamic threshold controls into `Abs`/`Rel` and `Manual`/`Auto`
   - new bands default to `Abs` and `Auto`
@@ -111,49 +111,49 @@ BREAKING CHANGES
 
 ### 1.4.1
 
-Bug fixes
+#### Bug Fixes
 
 - fix Linux combobox & text editor interaction issue
 
-New Features
+#### New Features
 
 - add customized combobox alignment
 - add customized FFT quality
 
-Other Changes
+#### Others
 
 - change the default FFT quality to `Normal` to prevent lags
 
 ### 1.4.0
 
-BREAKING CHANGES
+#### BREAKING CHANGES
 
 - fix incorrect default/link side-filter type for `Tilt Shelf` and `Flat Tilt`
 - fix incorrect fresh rate reported by internal refresh handler
   - you may notice the FFT analyzer decays in a different speed after the fix
   - you may need to re-adjust FFT `Speed` in UI settings
 
-Bug fixes
+#### Bug Fixes
 
 - fix preset folder permission issue on macOS
 - fix floating window position when dynamic is ON
 - fix solo shortcuts regarding right-click
 
-New Features
+#### New Features
 
 - add `Flat Gain` filter type
 - add gain adjustment during solo
   - to fix the gain as zero, press `Ctrl/Command` during right-click dragging
 - add FFT decibel scale maximum selection
 
-Other Changes
+#### Others
 
 - change filter close button to trash icon
 - improve FFT analyzer precision
 
 ### 1.3.1
 
-Bug fixes
+#### Bug Fixes
 
 - fix unresponsive Linux UI
 - fix incorrect threshold for relative-on dynamic
@@ -162,11 +162,11 @@ Bug fixes
 - fix potential redundant value notification of sliders/buttons/comboboxes
 - fix potential lagging caused by UI resizing
 
-New Features
+#### New Features
 
 - add built-in preset manager (very early stage)
 
-Other Changes
+#### Others
 
 - adjust UI setting panel
     - remove import/export functions
@@ -175,7 +175,7 @@ Other Changes
 
 ### 1.3.0
 
-BREAKING CHANGES
+#### BREAKING CHANGES
 
 - raise the upper limit for the modulation speed of filter frequency
 - change the `State Variable` filter structure (proposed by Yuriy Ivantsov)
@@ -188,7 +188,7 @@ BREAKING CHANGES
   - now the default shortcut for solo status is `Right Click`
   - now the default shortcut for Right-click Panel is `Right Click` + `Alt/Option`
 
-Bug fixes
+#### Bug Fixes
 
 - fix fir correction at Nyquist for cascading filters
 - fix potential crash for double-precision mono side-chain
@@ -200,14 +200,14 @@ Bug fixes
 - fix suboptimal match FFT optimization process
 - fix slider value editor display
 
-Other Changes
+#### Others
 
 - relax window size ratio constraints
 - support sample rate down to 10kHz
 
 ### 1.2.2
 
-New Features
+#### New Features
 
 - add support for filter with frequency beyond the Nyquist (now frequency can go up to 30 kHz under sample rate 44.1/48 kHz)
 - add `All Pass` filter type
@@ -218,63 +218,63 @@ New Features
 - add EQ match dB limit choice
 - add two EQ match built-in target curves `Balanced` and `Natural`
 
-Bug fixes
+#### Bug Fixes
 
 - fix static gain compensation value display
 - fix incorrect loudness matching results
 - fix potential audio glitches after EQ match
 - fix potential crash caused by dynamic `Flat Tilt`
 
-Other Changes
+#### Others
 
 - allow frequency note to be entered as lower case
 
 ### 1.2.1
 
-New Features
+#### New Features
 
 - add `Flat Tilt` filter type
 
-Bug fixes
+#### Bug Fixes
 
 - fix the missing FFT frozen feature
 - fix collision detection on Windows
 
-Improvements
+#### Improvements
 
 - improve DSP performance (slightly)
 - improve spectrum display
 
 ### 1.2.0
 
-BREAKING CHANGES
+#### BREAKING CHANGES
 
 - change filter de-cramping method (proposed by Yuriy Ivantsov)
   - the filter of which cutoff freq is near the Nyquist will have slightly different response
 
-Bug fixes
+#### Bug Fixes
 
 - fix dynamic filter might fail to update gain after dynamic is turned off
 - fix mouse dragging sensitivity of several sliders
 
-Improvements
+#### Improvements
 
 - improve DSP performance
 - improve GUI performance
 
 ### 1.1.1
 
-Bug fixes
+#### Bug Fixes
 
 - fix grammar mistakes in tooltips
 - fix external side-chain configuration for Maschine
 
-Improvements
+#### Improvements
 
 - improve dynamic EQ efficiency
 - improve GUI performance
 
-Other Changes
+#### Others
 
 - add LV2 tags
 - adjust some pop-up panel background
@@ -282,17 +282,17 @@ Other Changes
 
 ### 1.1.0
 
-BREAKING CHANGES
+#### BREAKING CHANGES
 
 - fix incorrect stereo dynamic handling
 	- This fix will correct the previous incorrect stereo dynamic behavior. Please finish your current mixing session before updating if dynamic behavior is used.
 
-New Features
+#### New Features
 
 - add extra dynamic parameters: RMS `Length`, RMS `Mix` and `Smooth`
 - add FFT analyzer stereo mode
 
-Bug fixes and Improvements
+#### Bug Fixes and Improvements
 
 - fix incorrect parallel bypass behavior
 - fix floating window overlapping issue
@@ -301,14 +301,14 @@ Bug fixes and Improvements
 
 ### 1.0.3
 
-Bug fixes and Improvements
+#### Bug Fixes and Improvements
 
 - fix plugin crashes when it does not have UI preset folder permission
 - fix incorrect low/high shelf gain when added by double-clicking
 
 ### 1.0.2
 
-Bug fixes and Improvements
+#### Bug Fixes and Improvements
 
 - improve EQ match stability
 
@@ -316,7 +316,7 @@ Bug fixes and Improvements
 
 Compared with ZL Equalizer 0.6.2:
 
-New Features
+#### New Features
 
 - add more side-chain filters controls (filter type & filer slope)
 - add right-click panel
@@ -325,13 +325,13 @@ New Features
 - add UI scaling control
 - add EQ Match drawing control
 
-Bug fixes
+#### Bug Fixes
 
 - fix wrong octave notes
 - fix incorrect solo display
 - fix incorrect parallel processing in mid/side
 
-Improvements
+#### Improvements
 
 - improve `Matched Phase` and `Mixed Phase` performance
 - improve general DSP performance
@@ -339,7 +339,7 @@ Improvements
 - improve FFT analyzer display
 - improve EQ Match fitting speed
 
-Other Changes
+#### Others
 
 - increase frequency maximum value when the sample rate > 44.1 kHz
 - remove `RMS` & `Smooth` from dynamic parameters

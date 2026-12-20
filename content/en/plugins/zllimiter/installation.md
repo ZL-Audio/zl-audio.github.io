@@ -27,14 +27,16 @@ AGPLv3 Section 9 *Acceptance Not Required for Having Copies*:
 
 ## Changelog
 
-Bug fixes
+### 0.1.0
+
+#### Bug Fixes
 
 - fix gain value dragging issue
 - fix bypass button display
 - fix UI setting reset button
 - fix several color gradient display
 
-New Features
+#### New Features
 
 - add dithering options
 - add output ceiling display
