@@ -11,7 +11,7 @@ weight: 1
 
 {{% include file="download-intro" repo="ZL-Audio/ZLLimiter" %}}
 
-{{< installers repo="ZL-Audio/ZLLimiter" plugin="ZL.Limiter" version="0.1.0" >}}
+{{< installers repo="ZL-Audio/ZLLimiter" plugin="ZL.Limiter" version="0.1.1" >}}
 
 {{% include file="plugin-license" repo="ZL-Audio/ZLLimiter" plugin="ZL Limiter" %}}
 
